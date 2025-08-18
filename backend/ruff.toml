@@ -1,0 +1,4 @@
+line-length = 120
+target-version = "py312"
+select = ["E","F","W","I","UP","B","SIM","PL"]
+ignore = ["E501"]

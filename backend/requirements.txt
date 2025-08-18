@@ -1,0 +1,72 @@
+# FastAPI and web framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Database (SQLite now; Postgres ready)
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg[binary]==3.1.19
+pgvector==0.2.4
+
+# Authentication and security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+cryptography==42.0.5
+
+# AI and ML  (modern, 3.12-friendly)
+openai>=1.14.0
+anthropic>=0.25.0
+langchain==0.1.17
+langchain-openai==0.1.6
+langchain-anthropic==0.1.4
+sentence-transformers==3.0.1
+
+# Core scientific stack (wheels for Python 3.12)
+numpy==1.26.4
+pandas==2.2.2
+
+# Browser automation
+playwright==1.40.0
+selenium==4.15.2
+
+# Scheduling and background tasks
+apscheduler==3.10.4
+celery==5.3.4
+redis==5.0.1
+
+# HTTP requests and web scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==5.2.2
+scrapy==2.11.0
+
+# File handling and storage
+python-magic==0.4.27
+Pillow==10.1.0
+PyPDF2==3.0.1
+python-docx==1.1.0
+boto3==1.34.106
+
+# Email handling
+imaplib2==3.6
+email-validator==2.1.0
+
+# Utilities
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-dateutil==2.8.2
+pytz==2023.3
+tenacity==8.2.3
+structlog==23.2.0
+stripe==10.9.0
+pyotp==2.9.0
+
+# Development and testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0

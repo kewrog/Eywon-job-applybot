@@ -1,0 +1,60 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+env/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.eslintcache
+frontend/.turbo/
+
+# Build artifacts
+dist/
+build/
+
+# Env & secrets
+.env
+.env.*
+frontend/.env
+backend/.env
+
+# Databases & storage
+*.db
+*.sqlite
+*.sqlite3
+backend/job_automation.db
+backend/test_job_automation.db
+storage/artifacts/
+backend/storage/artifacts/
+backend/.venv312/
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+docker-data/
+
+# Coverage
+coverage/
+coverage.xml
+frontend/coverage/

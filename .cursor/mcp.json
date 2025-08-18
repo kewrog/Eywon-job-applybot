@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "job-agent-mcp": {
+      "command": "node",
+      "args": ["mcp-server/src/server.js"],
+      "env": {
+        "BACKEND_URL": "http://localhost:8000",
+        "API_PREFIX": "/api/v1",
+        "AUTH_TOKEN": ""
+      }
+    }
+  }
+}
+
