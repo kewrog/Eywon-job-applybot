@@ -6,10 +6,17 @@ import * as THREE from 'three'
 function WebGLFallback() {
   return (
     <div className="w-full h-full flex items-center justify-center">
-      <div className="relative w-64 h-64">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-500 via-primary-600 to-purple-600 rounded-full animate-pulse" />
-        <div className="absolute inset-4 bg-gradient-to-tr from-primary-400 via-primary-500 to-purple-500 rounded-full opacity-75 animate-pulse delay-75" />
-        <div className="absolute inset-8 bg-gradient-to-bl from-primary-300 via-primary-400 to-purple-400 rounded-full opacity-50 animate-pulse delay-150" />
+      <div className="relative w-80 h-80">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600 rounded-full opacity-90 blur-2xl animate-spin-slow" />
+        <div className="absolute inset-8 bg-gradient-to-tr from-indigo-400 via-blue-500 to-purple-500 rounded-full opacity-80 blur-xl" style={{ animation: 'spin 20s linear infinite reverse' }} />
+        <div className="absolute inset-16 bg-gradient-to-bl from-blue-300 via-indigo-400 to-purple-400 rounded-full opacity-70 blur-lg animate-spin-slower" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-32 h-32 bg-white rounded-full shadow-2xl flex items-center justify-center">
+            <svg className="w-20 h-20 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
   )
