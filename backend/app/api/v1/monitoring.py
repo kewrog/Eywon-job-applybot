@@ -1,12 +1,16 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
+from fastapi.responses import PlainTextResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from app.core.database import get_db
 from datetime import datetime
 import psutil
 import os
+import time
 
 router = APIRouter()
+
+_start_time = time.time()
 
 
 @router.get("/health")
@@ -53,24 +57,30 @@ async def detailed_health_check(db: Session = Depends(get_db)):
     return health_status
 
 
-@router.get("/metrics")
+@router.get("/metrics", response_class=PlainTextResponse)
 async def metrics(db: Session = Depends(get_db)):
     """Prometheus-style metrics endpoint."""
     
+    db_healthy = True
     try:
         user_count = db.execute(text("SELECT COUNT(*) FROM users")).scalar()
-    except:
+    except Exception:
         user_count = 0
+        db_healthy = False
     
     try:
         job_count = db.execute(text("SELECT COUNT(*) FROM jobs")).scalar()
-    except:
+    except Exception:
         job_count = 0
+        db_healthy = False
     
     try:
         application_count = db.execute(text("SELECT COUNT(*) FROM applications")).scalar()
-    except:
+    except Exception:
         application_count = 0
+        db_healthy = False
+    
+    uptime_seconds = time.time() - _start_time
     
     metrics_text = f"""# HELP jobpilot_users_total Total number of registered users
 # TYPE jobpilot_users_total gauge
@@ -84,9 +94,23 @@ jobpilot_jobs_total {job_count}
 # TYPE jobpilot_applications_total gauge
 jobpilot_applications_total {application_count}
 
-# HELP jobpilot_uptime_seconds Application uptime in seconds
+# HELP jobpilot_uptime_seconds Application uptime in seconds since startup
 # TYPE jobpilot_uptime_seconds gauge
-jobpilot_uptime_seconds {psutil.Process(os.getpid()).create_time()}
+jobpilot_uptime_seconds {uptime_seconds:.2f}
+
+# HELP jobpilot_db_healthy Database connection health (1=healthy, 0=unhealthy)
+# TYPE jobpilot_db_healthy gauge
+jobpilot_db_healthy {1 if db_healthy else 0}
 """
     
-    return {"metrics": metrics_text, "format": "prometheus"}
+    if not db_healthy:
+        return PlainTextResponse(
+            content=metrics_text,
+            status_code=500,
+            media_type="text/plain; version=0.0.4; charset=utf-8"
+        )
+    
+    return PlainTextResponse(
+        content=metrics_text,
+        media_type="text/plain; version=0.0.4; charset=utf-8"
+    )

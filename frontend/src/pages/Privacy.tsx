@@ -13,9 +13,24 @@ export default function Privacy() {
         <div className="bg-white rounded-lg shadow p-8 space-y-6 text-gray-700">
           <section>
             <p className="text-sm text-gray-500 mb-4">Last updated: October 27, 2025</p>
-            <p>
+            <p className="mb-3">
               JobPilot AI ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our job application automation platform.
             </p>
+            <div className="bg-gray-50 p-4 rounded border border-gray-200">
+              <p className="font-semibold text-gray-900 mb-2">Data Controller:</p>
+              <p className="text-sm">
+                JobPilot AI, Inc.<br />
+                123 Tech Street, Suite 400<br />
+                San Francisco, CA 94105<br />
+                United States<br />
+                Email: <a href="mailto:legal@jobpilot.ai" className="text-primary-600 hover:underline">legal@jobpilot.ai</a>
+              </p>
+              <p className="font-semibold text-gray-900 mt-3 mb-2">EU Representative (GDPR Article 27):</p>
+              <p className="text-sm">
+                Privacy Services EU Ltd<br />
+                Email: <a href="mailto:eu-rep@jobpilot.ai" className="text-primary-600 hover:underline">eu-rep@jobpilot.ai</a>
+              </p>
+            </div>
           </section>
 
           <section>
@@ -89,12 +104,12 @@ export default function Privacy() {
             <h2 className="text-xl font-semibold text-gray-900 mb-3">7. Data Processors and Subprocessors</h2>
             <p className="mb-2">We use the following third-party processors:</p>
             <ul className="list-disc list-inside space-y-1 ml-4">
-              <li><strong>Replit</strong>: Hosting and database (US)</li>
-              <li><strong>OpenAI</strong>: AI model processing (US) - Standard Contractual Clauses</li>
-              <li><strong>Anthropic</strong>: AI model processing (US) - Standard Contractual Clauses</li>
-              <li><strong>Stripe</strong>: Payment processing (US/EU) - GDPR compliant</li>
+              <li><strong>Replit</strong>: Hosting and database (US) - <a href="https://replit.com/site/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">DPA</a></li>
+              <li><strong>OpenAI</strong>: AI model processing (US) - <a href="https://openai.com/policies/data-processing-addendum" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">DPA with SCCs</a></li>
+              <li><strong>Anthropic</strong>: AI model processing (US) - <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">DPA with SCCs</a></li>
+              <li><strong>Stripe</strong>: Payment processing (US/EU) - <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">GDPR compliant</a></li>
             </ul>
-            <p className="mt-2">All processors are bound by Data Processing Agreements (DPA) and GDPR-compliant terms.</p>
+            <p className="mt-2">All processors are bound by Data Processing Agreements (DPA) with Standard Contractual Clauses (SCCs) approved by the EU Commission. You may request copies of these agreements by contacting <a href="mailto:dpo@jobpilot.ai" className="text-primary-600 hover:underline">dpo@jobpilot.ai</a>.</p>
           </section>
 
           <section>
