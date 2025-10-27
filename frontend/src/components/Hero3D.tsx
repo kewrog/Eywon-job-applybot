@@ -5,33 +5,30 @@ import * as THREE from 'three'
 
 function WebGLFallback() {
   return (
-    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-3xl overflow-hidden relative border border-slate-800/50">
-      {/* Animated glowing orb - Orange theme */}
-      <div className="absolute inset-0 flex items-center justify-center">
+    <div className="w-full h-full bg-gradient-to-br from-orange-600 via-orange-500 to-orange-600 rounded-3xl overflow-hidden relative border border-orange-700/30">
+      {/* Animated glowing orb - Bottom left positioned */}
+      <div className="absolute bottom-1/4 left-1/4">
         <div className="relative">
           {/* Outer glow layers - Orange */}
-          <div className="absolute inset-0 w-64 h-64 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
-            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 via-amber-500/30 to-orange-600/20 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute -inset-32">
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-300/40 via-white/50 to-yellow-300/40 rounded-full blur-3xl animate-pulse" />
           </div>
-          <div className="absolute inset-0 w-48 h-48 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
-            <div className="absolute inset-0 bg-gradient-to-r from-orange-400/30 via-amber-400/40 to-orange-500/30 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+          <div className="absolute -inset-24">
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-200/50 via-white/60 to-yellow-200/50 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
           </div>
-          {/* Core bright orb - Orange */}
-          <div className="absolute inset-0 w-32 h-32 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
-            <div className="absolute inset-0 bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 rounded-full blur-xl" />
+          {/* Core bright orb */}
+          <div className="absolute -inset-16">
+            <div className="absolute inset-0 bg-gradient-to-r from-yellow-100 via-white to-yellow-100 rounded-full blur-xl" />
           </div>
           {/* Brightest center */}
-          <div className="absolute inset-0 w-16 h-16 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+          <div className="absolute -inset-8">
             <div className="absolute inset-0 bg-white rounded-full blur-lg" />
+          </div>
+          <div className="absolute -inset-4">
+            <div className="absolute inset-0 bg-white rounded-full" />
           </div>
         </div>
       </div>
-      
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 opacity-5" style={{
-        backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
-        backgroundSize: '50px 50px'
-      }} />
     </div>
   )
 }
@@ -99,7 +96,7 @@ export default function Hero3D() {
   }
 
   return (
-    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-3xl overflow-hidden border border-slate-800/50">
+    <div className="w-full h-full bg-gradient-to-br from-orange-600 via-orange-500 to-orange-600 rounded-3xl overflow-hidden border border-orange-700/30">
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
         gl={{
