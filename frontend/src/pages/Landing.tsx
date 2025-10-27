@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useAuth } from '../contexts/AuthContext'
 import toast from 'react-hot-toast'
+import { motion } from 'framer-motion'
+import Hero3D from '../components/Hero3D'
+import AnimatedSection from '../components/AnimatedSection'
 
 interface LoginForm {
   email: string
@@ -59,36 +62,72 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
+      {/* Hero with 3D */}
+      <section className="relative overflow-hidden min-h-[600px]">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary-50 to-white" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900">
-              Land your next job 10x faster with AI
-            </h1>
-            <p className="mt-6 text-lg text-gray-600">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <motion.h1 
+              className="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              Land your next job <span className="text-primary-600">10x faster</span> with AI
+            </motion.h1>
+            <motion.p 
+              className="mt-6 text-lg text-gray-600"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
               JobPilot AI finds, scores, and applies to jobs for you. Tailored resumes, smart email outreach, and a dashboard to track everything—so you can focus on interviews, not forms.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            </motion.p>
+            <motion.div 
+              className="mt-8 flex flex-col sm:flex-row gap-3"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
               <a href="#signin" className="btn-primary">Get started</a>
               <a href="#features" className="btn-secondary">See features</a>
-            </div>
-            <div className="mt-6 text-sm text-gray-500">No credit card required to start.</div>
-          </div>
-          <div className="bg-white shadow-xl rounded-xl p-6 border">
-            <div className="text-sm text-gray-500 mb-2">Preview</div>
-            <div className="aspect-video w-full rounded-lg bg-gray-50 border flex items-center justify-center text-gray-400">
-              App Dashboard Preview
-            </div>
-          </div>
+            </motion.div>
+            <motion.div 
+              className="mt-6 text-sm text-gray-500"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+            >
+              No credit card required to start.
+            </motion.div>
+          </motion.div>
+          <motion.div 
+            className="h-[500px] relative"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.3 }}
+          >
+            <Suspense fallback={
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-100 to-primary-50 rounded-2xl">
+                <div className="text-gray-400">Loading 3D...</div>
+              </div>
+            }>
+              <Hero3D />
+            </Suspense>
+          </motion.div>
         </div>
       </section>
 
       {/* Features */}
       <section id="features" className="bg-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-gray-900">Everything you need to automate your job search</h2>
+          <AnimatedSection>
+            <h2 className="text-2xl font-bold text-gray-900">Everything you need to automate your job search</h2>
+          </AnimatedSection>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: 'Smart Matching', desc: 'We parse JDs and score fit using your profile and experience.' },
@@ -97,12 +136,18 @@ export default function Landing() {
               { title: 'Provider Integrations', desc: 'Greenhouse, Lever, Workday, Ashby, and more.' },
               { title: 'Email Outreach', desc: 'Find and contact hiring managers with personalized emails.' },
               { title: 'Usage and Billing', desc: 'Transparent usage, plan limits, and Stripe billing.' },
-            ].map((f) => (
-              <div key={f.title} className="p-5 rounded-lg border bg-white">
-                <div className="h-10 w-10 rounded bg-primary-100 border border-primary-200 mb-3" />
-                <div className="font-semibold text-gray-900">{f.title}</div>
-                <div className="mt-1 text-sm text-gray-600">{f.desc}</div>
-              </div>
+            ].map((f, i) => (
+              <AnimatedSection key={f.title} delay={i * 0.1}>
+                <motion.div 
+                  className="p-5 rounded-lg border bg-white h-full"
+                  whileHover={{ y: -5, boxShadow: "0 10px 30px rgba(0,0,0,0.1)" }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="h-10 w-10 rounded bg-primary-100 border border-primary-200 mb-3" />
+                  <div className="font-semibold text-gray-900">{f.title}</div>
+                  <div className="mt-1 text-sm text-gray-600">{f.desc}</div>
+                </motion.div>
+              </AnimatedSection>
             ))}
           </div>
         </div>
