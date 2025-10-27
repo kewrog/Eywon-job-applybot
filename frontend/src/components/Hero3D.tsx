@@ -1,7 +1,19 @@
-import { useRef, Suspense } from 'react'
+import { useRef, Suspense, useState, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Sphere, MeshDistortMaterial, Float } from '@react-three/drei'
 import * as THREE from 'three'
+
+function WebGLFallback() {
+  return (
+    <div className="w-full h-full flex items-center justify-center">
+      <div className="relative w-64 h-64">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-500 via-primary-600 to-purple-600 rounded-full animate-pulse" />
+        <div className="absolute inset-4 bg-gradient-to-tr from-primary-400 via-primary-500 to-purple-500 rounded-full opacity-75 animate-pulse delay-75" />
+        <div className="absolute inset-8 bg-gradient-to-bl from-primary-300 via-primary-400 to-purple-400 rounded-full opacity-50 animate-pulse delay-150" />
+      </div>
+    </div>
+  )
+}
 
 function AnimatedSphere() {
   const meshRef = useRef<THREE.Mesh>(null!)
@@ -48,6 +60,20 @@ function Scene() {
 
 export default function Hero3D() {
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+  const [webglError, setWebglError] = useState(false)
+
+  useEffect(() => {
+    const canvas = document.createElement('canvas')
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+    if (!gl) {
+      console.warn('WebGL not available, using fallback visualization')
+      setWebglError(true)
+    }
+  }, [])
+
+  if (webglError) {
+    return <WebGLFallback />
+  }
 
   return (
     <div className="w-full h-full">
@@ -62,6 +88,11 @@ export default function Hero3D() {
         }}
         dpr={[1, isMobile ? 1 : 2]}
         performance={{ min: isMobile ? 0.5 : 0.75 }}
+        onCreated={(state) => {
+          if (!state.gl) {
+            setWebglError(true)
+          }
+        }}
       >
         <Suspense fallback={null}>
           <Scene />
