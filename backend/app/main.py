@@ -14,15 +14,21 @@ from sqlalchemy import inspect
 from app.models.billing import Plan
 from app.middleware.rate_limit import RateLimitMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
+from app.middleware.logging import LoggingMiddleware
+from app.core.sentry_config import init_sentry
 import os
 from alembic import command as alembic_command
 from alembic.config import Config as AlembicConfig
-from app.middleware.rate_limit import RateLimitMiddleware
-from app.middleware.security_headers import SecurityHeadersMiddleware
 
 # Setup structured logging
 setup_logging()
 logger = structlog.get_logger()
+
+# Initialize Sentry for error tracking (if configured)
+init_sentry(
+    environment=settings.ENVIRONMENT,
+    traces_sample_rate=0.1 if settings.ENVIRONMENT == "production" else 1.0
+)
 
 app = FastAPI(
     title="Job Application Automation Platform",
@@ -49,14 +55,9 @@ app.add_middleware(
     allowed_hosts=["*"] if settings.ENVIRONMENT != "production" else settings.ALLOWED_HOSTS,
 )
 
-# Security headers first, then rate limit
+# Add middlewares in order: logging -> security -> rate limit
+app.add_middleware(LoggingMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
-app.add_middleware(RateLimitMiddleware)
-
-# Security headers middleware
-app.add_middleware(SecurityHeadersMiddleware)
-
-# Basic rate limiting middleware (dev-safe)
 app.add_middleware(RateLimitMiddleware)
 
 @asynccontextmanager

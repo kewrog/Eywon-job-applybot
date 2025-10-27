@@ -1,8 +1,12 @@
 from fastapi import APIRouter
 from app.api.v1.endpoints import auth, users, profiles, jobs, applications, searches, telemetry
 from app.api.v1.endpoints import jd, tailor, apply, admin, events, artifacts, email, scheduler, providers, billing, usage, sessions
+from app.api.v1 import monitoring
 
 api_router = APIRouter()
+
+# Include monitoring/health check routers (no auth required)
+api_router.include_router(monitoring.router, prefix="/monitoring", tags=["monitoring"])
 
 # Include all endpoint routers
 api_router.include_router(auth.router, prefix="/auth", tags=["authentication"])

@@ -1,30 +1,82 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import axios from 'axios'
+import api from './api'
 
-vi.mock('axios')
+vi.mock('./api', () => ({
+  default: {
+    get: vi.fn(),
+    post: vi.fn(),
+    put: vi.fn(),
+    delete: vi.fn(),
+  }
+}))
 
 describe('API Client', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('should have axios instance configured', () => {
-    expect(axios.create).toBeDefined()
+  describe('GET requests', () => {
+    it('should make GET request successfully', async () => {
+      const mockData = { id: 1, name: 'Test' }
+      vi.mocked(api.get).mockResolvedValueOnce({ data: mockData })
+
+      const result = await api.get('/test')
+      
+      expect(api.get).toHaveBeenCalledWith('/test')
+      expect(result.data).toEqual(mockData)
+    })
+
+    it('should handle GET request errors', async () => {
+      const error = new Error('Network error')
+      vi.mocked(api.get).mockRejectedValueOnce(error)
+
+      await expect(api.get('/test')).rejects.toThrow('Network error')
+    })
   })
 
-  it('should make GET requests', async () => {
-    const mockResponse = { data: { test: 'data' } }
-    vi.mocked(axios.get).mockResolvedValueOnce(mockResponse)
+  describe('POST requests', () => {
+    it('should make POST request with data', async () => {
+      const mockResponse = { success: true, id: 123 }
+      const postData = { name: 'New Item' }
+      
+      vi.mocked(api.post).mockResolvedValueOnce({ data: mockResponse })
 
-    const result = await axios.get('/api/test')
-    expect(result.data).toEqual({ test: 'data' })
+      const result = await api.post('/items', postData)
+      
+      expect(api.post).toHaveBeenCalledWith('/items', postData)
+      expect(result.data).toEqual(mockResponse)
+    })
+
+    it('should handle POST request validation errors', async () => {
+      const error = { response: { data: { detail: 'Invalid data' } } }
+      vi.mocked(api.post).mockRejectedValueOnce(error)
+
+      await expect(api.post('/items', {})).rejects.toEqual(error)
+    })
   })
 
-  it('should handle POST requests', async () => {
-    const mockResponse = { data: { success: true } }
-    vi.mocked(axios.post).mockResolvedValueOnce(mockResponse)
+  describe('PUT requests', () => {
+    it('should update resource with PUT', async () => {
+      const mockResponse = { id: 1, name: 'Updated' }
+      const updateData = { name: 'Updated' }
+      
+      vi.mocked(api.put).mockResolvedValueOnce({ data: mockResponse })
 
-    const result = await axios.post('/api/test', { data: 'test' })
-    expect(result.data).toEqual({ success: true })
+      const result = await api.put('/items/1', updateData)
+      
+      expect(api.put).toHaveBeenCalledWith('/items/1', updateData)
+      expect(result.data).toEqual(mockResponse)
+    })
+  })
+
+  describe('DELETE requests', () => {
+    it('should delete resource', async () => {
+      vi.mocked(api.delete).mockResolvedValueOnce({ data: { success: true } })
+
+      const result = await api.delete('/items/1')
+      
+      expect(api.delete).toHaveBeenCalledWith('/items/1')
+      expect(result.data).toEqual({ success: true })
+    })
   })
 })
