@@ -5,6 +5,9 @@ import * as THREE from 'three'
 
 function AnimatedSphere() {
   const meshRef = useRef<THREE.Mesh>(null!)
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+  
+  const segments = isMobile ? 32 : 64
   
   useFrame((state) => {
     const t = state.clock.getElapsedTime()
@@ -17,12 +20,12 @@ function AnimatedSphere() {
 
   return (
     <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
-      <Sphere ref={meshRef} args={[1, 100, 200]} scale={2.5}>
+      <Sphere ref={meshRef} args={[1, segments, segments]} scale={2.5}>
         <MeshDistortMaterial
           color="#4F46E5"
           attach="material"
           distort={0.3}
-          speed={1.5}
+          speed={isMobile ? 1 : 1.5}
           roughness={0.2}
           metalness={0.8}
         />
@@ -57,7 +60,8 @@ export default function Hero3D() {
           stencil: false,
           depth: true,
         }}
-        dpr={[1, isMobile ? 1.5 : 2]}
+        dpr={[1, isMobile ? 1 : 2]}
+        performance={{ min: isMobile ? 0.5 : 0.75 }}
       >
         <Suspense fallback={null}>
           <Scene />

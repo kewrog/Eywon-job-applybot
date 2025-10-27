@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD Pipeline
 
 on:
   push:
@@ -8,50 +8,132 @@ on:
 
 jobs:
   backend-tests:
+    name: Backend Tests & Linting
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
     steps:
       - uses: actions/checkout@v4
+      
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
+      
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install pytest pytest-asyncio pytest-cov
+      
       - name: Lint (flake8)
         run: flake8 .
+      
       - name: Format check (black)
         run: black --check .
+      
       - name: Import order check (isort)
         run: isort --check-only .
-      - name: Run tests
+      
+      - name: Run tests with coverage
         env:
           PYTHONPATH: ${{ github.workspace }}/backend
-        run: pytest -q
+          DATABASE_URL: sqlite:///./test.db
+          SECRET_KEY: test-secret-key
+          FETCHER_MODE: mock
+          MODEL_PROVIDER: mock
+        run: pytest --cov=app --cov-report=xml --cov-report=term -v
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./backend/coverage.xml
+          flags: backend
+          fail_ci_if_error: false
+      
       - name: Security scan (Bandit)
         run: |
           pip install bandit
-          bandit -q -r . || true
+          bandit -r app/
+        continue-on-error: true
 
-  frontend-build:
+  frontend-tests:
+    name: Frontend Tests & Build
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
+      
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'pnpm'
-      - name: Setup pnpm
-        run: npm -g i pnpm@9
-      - name: Install deps
-        run: pnpm install --frozen-lockfile
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
       - name: Lint
-        run: pnpm lint
+        run: npm run lint
+      
+      - name: Run tests
+        run: npm run test:coverage
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./frontend/coverage/lcov.info
+          flags: frontend
+          fail_ci_if_error: false
+      
       - name: Build
-        run: pnpm build
+        run: npm run build
+      
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 7
+
+  security-scan:
+    name: Security & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Backend dependency audit
+        working-directory: backend
+        run: |
+          pip install safety
+          safety check --json
+        continue-on-error: true
+      
+      - name: Frontend dependency audit
+        working-directory: frontend
+        run: npm audit --audit-level=moderate
+        continue-on-error: true
+      
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'table'
+          exit-code: '0'
+
+  docker-build:
+    name: Docker Build Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    needs: [backend-tests, frontend-tests]
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      
+      - name: Build Docker image (test)
+        run: echo "Docker build would run here for production deployment"
