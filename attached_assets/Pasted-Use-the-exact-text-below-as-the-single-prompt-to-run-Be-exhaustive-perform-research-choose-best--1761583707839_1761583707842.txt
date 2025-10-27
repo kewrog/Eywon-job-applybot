@@ -1,0 +1,355 @@
+Use the exact text below as the single prompt to run. Be exhaustive — perform research, choose best options, design, implement, test, secure, document, and deliver a production-ready SaaS product that automatically finds and applies to jobs using Playwright and public APIs. The product must be MNC-quality, UX-polished (3D site like the example), bug-free to the practical extent (have thorough automated tests and CI), scalable, and ready for deployment. Do not ask clarifying questions — assume standard US/English market, hiring sites (LinkedIn, Indeed, company career pages), and typical user privacy/regulatory needs. Where choices exist, research and pick the best option and explain why.
+
+1) Mission & non-functional goals (explicit)
+
+Build a multi-tenant SaaS that:
+
+Lets users create/import a profile and resume (upload Word/PDF or paste).
+
+Parses resumes into structured profiles (contact, education, experience, skills, projects, certifications, links).
+
+Produces ATS-optimized resumes and cover letters using detected job keywords.
+
+Automatically searches and applies to matching jobs using Playwright or official job APIs.
+
+Supports OAuth logins (Google, LinkedIn) + email/password.
+
+Provides subscription-based scheduling (daily/weekly auto-apply windows), analytics, and resume downloads.
+
+Non-functional: secure (OWASP top 10), GDPR/CCPA consideration, scalable (cloud-ready), observable (logging/metrics), testable (unit + integration + E2E with Playwright), accessible (WCAG basics), maintainable (TypeScript + clear architecture).
+
+UX: modern, 3D immersive landing and product pages inspired by https://phenomenonstudio.com/ — use 3D hero (three.js / react-three-fiber / Spline) and motion (framer-motion). Collect best-in-class 3D assets (gifs/GLTF) and integrate responsibly (license-checked).
+
+2) Research tasks (agent must perform)
+
+Survey available resume parsing solutions (open-source and commercial). Evaluate accuracy, cost, latency, licensing. Pick the best approach (one of: fully in-house open-source parser + ML, or integrate a paid parser API) and justify with cost/accuracy tradeoffs.
+
+Survey job source options: official job posting APIs (LinkedIn Jobs API, company career pages, Indeed, Glassdoor, AngelList, StackOverflow Jobs historical if applicable). For each, document whether scraping is permitted by TOS and what the official API limits are. Prefer official APIs. If scraping is unavoidable for specific targets, document legal/risk mitigation and implement rate limiting, polite crawling, and opt-out handling.
+
+Research Playwright automation constraints: CAPTCHAs, anti-bot detection, file uploads, 2FA, and safe practices (do not circumvent CAPTCHAs). Recommend proxy/use of Replit execution vs external job runners; choose architecture for safe Playwright execution.
+
+Research 3D design delivery methods (GLTF, Lottie, WebGL) to choose best formats that load fast and are mobile-friendly.
+
+3) Tech stack & architecture (deliver a diagram + rationale)
+
+Frontend: React + TypeScript, Vite, Tailwind CSS, react-three-fiber (three.js wrapper), framer-motion, shadcn/ui (where appropriate). Provide a one-page design system.
+
+Backend: Node.js + TypeScript (NestJS or Fastify + TS) with a clear services layer. Provide REST + GraphQL endpoints as needed.
+
+Database: PostgreSQL for relational data; Redis for caching and job queue; use GCS/S3-compatible storage for resumes and generated assets.
+
+Job queue / workers: BullMQ or RabbitMQ for Playwright workers; orchestrate with Kubernetes or Replit deployment primitives — provide both options and recommend one.
+
+Search & matching: Elasticsearch or Postgres full-text + vector store for semantic matching; use embeddings (OpenAI or open alternative) to improve match scoring — decide based on cost vs performance and document tradeoffs.
+
+Auth & payments: OAuth 2.0 with Google & LinkedIn, JWT-based sessions, Stripe for subscription billing.
+
+Monitoring: Sentry for errors, Prometheus + Grafana for metrics, ELK or managed logging.
+
+CI/CD: GitHub Actions (or Replit deployment pipeline). Docker images, automated tests, security scanning, and automatic canary deploys.
+
+Security: TLS everywhere, secrets management, RBAC for admin, rate limiting, input validation, server-side resume sanitization, privacy policy + data deletion flows.
+
+4) Detailed feature list & API endpoints (must implement)
+
+For each, include request/response schema, validations, and example payloads.
+
+Auth
+
+POST /auth/register — email/password register
+
+POST /auth/login — email login
+
+POST /auth/oauth/google — Google OAuth
+
+POST /auth/oauth/linkedin — LinkedIn OAuth
+
+POST /auth/refresh — refresh token
+
+User Profile & Resume
+
+GET /user/me
+
+PUT /user/me — profile updates
+
+POST /resume/upload — accept PDF/DOCX, store, return parsed ID
+
+POST /resume/parse — trigger parser, returns structured JSON (schema defined below)
+
+GET /resume/:id/download — generate ATS-optimized PDF/DOCX
+
+Job Sources & Matching
+
+GET /jobs/search — query across sources (filters)
+
+POST /jobs/import — import a job posting (by URL or source API)
+
+POST /jobs/match — get match score between user resume/profile and job
+
+Auto-Apply & Scheduler
+
+POST /apply/start — start auto-apply workflow for a job or search criteria
+
+POST /apply/schedule — create schedule (startTime, endTime, daysOfWeek, concurrency)
+
+GET /apply/status/:id — real-time status and logs
+
+POST /apply/cancel/:id
+
+Admin & Billing
+
+GET /admin/users
+
+POST /billing/subscribe — Stripe integration
+
+Webhooks: Stripe + Job site (if available)
+
+Playwright Worker API
+
+POST /worker/apply — instruct worker to apply to a specific job posting with profile ID, resume ID, cover letter, and apply settings. Returns a workflow run id and streaming logs.
+
+5) Resume parsing schema (fields to extract)
+
+personal: { full_name, email, phone, location, linkedin_url, github_url, portfolio_url }
+
+summary
+
+education: [{ institution, degree, start_date, end_date, details }]
+
+experience: [{ company, title, start_date, end_date, location, bullets }]
+
+skills: [{ skill_name, proficiency_level }]
+
+certifications
+
+projects
+
+languages
+
+keywords: auto-extracted terms and mapped synonyms
+
+raw_text and attachments
+
+Provide robust extraction with entity normalization (e.g., skill synonyms), confidence scores per field, and fallbacks to manual edit in UI.
+
+6) ATS Optimization & resume builder
+
+Implement keyword analysis: extract keywords from a job posting (title, description, requirements, responsibilities). Map to resume keywords and generate a matching score.
+
+Create ATS-friendly resume generator that:
+
+Builds a PDF/Docx with recommended keywords highlighted (for user review).
+
+Uses clean formatting: text-based PDF, no images embedded in critical sections, proper headings, and consistent font.
+
+Offers multiple templates: minimal ATS, modern, executive.
+
+Provide "one-click" optimized resume generation to maximize ATS pass rates (with explanation of why changes were made).
+
+Provide downloadable versions and a shareable link.
+
+7) Playwright automation details (safety & implementation)
+
+Worker responsibilities: open job page, fill fields (name, email), upload resume, paste cover letter, click submit, handle multi-step forms, take screenshot & return status.
+
+Handle common issues: Captcha (do NOT bypass/automate solving; inform user when human intervention is needed), login redirects, file upload fields, iframes, dynamic form field names.
+
+Implement: robust selectors, retry strategy, exponential backoff, per-site adaptors (site-specific scripts/config), concurrency limits, proxy rotation, human-like timing, headful option for debugging.
+
+Provide a site-adaptor registry (JSON-based configs) where new sites can be supported quickly.
+
+Important legal/safety note to the agent: do not implement CAPTCHA bypassing or illegal scraping. Prefer official APIs; if scraping, include legal risk assessment and mitigation.
+
+8) 3D UI & assets (deliverables)
+
+Landing page with immersive 3D hero (similar aesthetic to Phenomenon Studio). Use react-three-fiber + GLTF models or Spline. Ensure performance & mobile fallbacks: LQ image or 2D fallback.
+
+Login page variations: Google, LinkedIn, email.
+
+Dashboard: profile, jobs, auto-apply scheduler, logs, analytics.
+
+Integrate animated 3D elements (subtle, not blocking).
+
+Collect and include properly licensed 3D assets/GLTF files or generate in-house; include a list of asset sources and license terms.
+
+9) Payment & subscription model (must include)
+
+Suggest 3 tiers: Free (limited daily applies, basic resume parsing), Pro (higher daily applies, resume builder, analytics), Business (team features, bulk applies, dedicated support).
+
+Integrate Stripe: recurring billing, trial period, coupon support, webhooks for invoice events.
+
+Provide churn, LTV, CAC placeholders and demand agent to produce a cost/revenue model (with assumptions) and a profitability simulation (per-1000 users).
+
+10) Scalability, infra & deployment
+
+Provide two deployment blueprints:
+
+Quick deploy (Replit) — explain limitations (worker scaling, Playwright execution), how to run background workers, envs, and secrets.
+
+Production (Cloud) — Docker images, Kubernetes cluster, managed Postgres, Redis, S3; autoscaling, ingress, TLS with cert-manager.
+
+Deliver Terraform/CloudFormation template examples or a step-by-step infra script.
+
+CI: tests, security checks, deploy pipeline, migration steps.
+
+11) Testing, QA & acceptance criteria (must implement)
+
+Unit tests >= 90% coverage for core modules.
+
+Integration tests for API endpoints.
+
+E2E Playwright tests for critical user flows (auth, resume upload & parse, generate resume, one full job apply simulation on a safe test job site).
+
+Define acceptance criteria (pass/fail):
+
+Resume parser extracts all required fields with >90% accuracy on benchmark sample set (define dataset).
+
+Playwright worker can successfully apply to test job pages without CAPTCHAs in a reproducible way.
+
+CI green for main branch; automated deployments to staging.
+
+PCI/PII handling: encryption at rest in storage, encryption in transit.
+
+Automated smoke tests pass after deployment.
+
+Provide automated rollback on failed deploy.
+
+12) Observability, logging & customer support
+
+Stream worker logs to centralized logging (structured logs) and store apply attempt artifacts (screenshots, pages).
+
+Dashboard for customers to view apply history, screenshot evidence, status, and reason for failure.
+
+Auto-notifications (email/Slack) on critical failures or when human intervention required (captcha, 2FA).
+
+Billing/invoice dashboard.
+
+13) Documentation & handover
+
+Produce:
+
+README with setup for dev/staging/prod
+
+Architecture doc + sequence diagrams
+
+API docs (OpenAPI/Swagger)
+
+Playwright adaptor creation guide (how to add a new site)
+
+Security & privacy policy draft
+
+Runbook for common failures
+
+Include a video demo (screen-record) showing one whole flow: upload resume → parse → match → one auto-apply to a safe test job.
+
+14) Deliverables (explicit, concrete)
+
+Production-ready Git repo with branches: main, staging, dev. Clean commit history.
+
+Dockerfiles, k8s manifests (or Replit deploy scripts).
+
+OpenAPI spec and Postman collection.
+
+Test suite and CI config.
+
+Playwright worker code + sample site adaptors (>= 5 adaptors for common sites or 3 if limited).
+
+Frontend codebase with 3D landing and dashboard.
+
+Cost / revenue model (spreadsheet + assumptions).
+
+A comprehensive bug list and remediation log from QA runs.
+
+Final report: architecture, choices, tradeoffs, and next steps.
+
+15) Acceptance checklist (for agent to auto-verify)
+
+ OAuths (Google, LinkedIn) working in staging.
+
+ Resume upload + parsing pipeline returns structured JSON for sample files.
+
+ ATS resume generator outputs downloadable PDFs and Docx.
+
+ Playwright worker completes an apply on a non-CAPTCHA test site and returns screenshot + success code.
+
+ Billing via Stripe test mode works.
+
+ E2E suite passes in CI.
+
+ Logs & Sentry reporting set up.
+
+ Security scan (dependency + basic static scan) shows zero critical issues.
+
+ Documentation ready.
+
+16) Constraints, rules & legal guardrails the agent must follow
+
+Do not implement CAPTCHA bypassing or any method intended to defeat anti-bot protections.
+
+Do not scrape private or protected endpoints that violate terms of service; prefer official APIs and obtain API keys.
+
+Respect users’ privacy: build data deletion and export flows.
+
+Make cost estimates explicit and conservative; show assumptions.
+
+17) Project plan & milestones (deliver without time estimates)
+
+For each milestone provide the exact code and artifacts to be delivered (no dates). Example milestones:
+
+M1: Research & architecture decision doc + chosen vendor list + cost model.
+
+M2: Backend scaffolding + auth + DB schema + resume upload/parse pipeline (working on sample files).
+
+M3: Frontend scaffolding + 3D landing + login pages.
+
+M4: Resume builder + ATS generator + download.
+
+M5: Playwright worker + 3 site adaptors + scheduler + UI controls.
+
+M6: Billing + subscription + admin panel.
+
+M7: Testing, CI, staging deploy + docs + final report.
+
+18) Extra features (agent should research and include sensible ones)
+
+Team accounts / multi-seat billing.
+
+Import LinkedIn profile directly into profile.
+
+Resume A/B testing (track which resume versions lead to more replies).
+
+Built-in template cover letter generator (customizable).
+
+Resume SEO score & suggestions.
+
+Referral / affiliate program support.
+
+19) Final outputs from the agent (explicit ask)
+
+When finished with an iteration, return a single JSON object with:
+
+architecture_doc (markdown string)
+
+chosen_stack (list)
+
+vendors (list with rationale & pricing assumptions)
+
+deliverables (list of artifact file paths and URLs)
+
+acceptance_results (object with boolean pass/fail and evidence links/screenshots)
+
+cost_model (spreadsheet CSV or JSON with assumptions)
+
+next_steps (clear prioritized items)
+
+Tone & behavior while implementing
+
+Be proactive: research and decide; do not wait for approval.
+
+If constrained (API keys, scraping blocked), explain the limitation, show evidence (links/screenshots), and propose alternatives.
+
+Log progress in commit messages and produce PRs per milestone.
+
+One-line brief to prepend before running:
+
+“Build a production multi-tenant Job-Apply SaaS with resume parsing, ATS optimization, Playwright-based auto-apply workers, Stripe subscriptions, a 3D React frontend inspired by Phenomenon Studio, robust infra, full test coverage, and complete docs — research and choose the best vendors/approach and deliver production-ready artifacts and the acceptance JSON described above. Do not ask clarifying questions — perform, decide, and document.”

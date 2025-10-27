@@ -54,10 +54,6 @@ localPort = 8000
 externalPort = 8000
 exposeLocalhost = true
 
-[[ports]]
-localPort = 34995
-externalPort = 3000
-
 [deployment]
 deploymentTarget = "autoscale"
 run = ["bash", "-c", "cd backend && pip install -q httpx python-dotenv fastapi uvicorn sqlalchemy alembic pydantic pydantic-settings python-jose passlib bcrypt structlog python-multipart psycopg psycopg2-binary pgvector cryptography apscheduler && python -m uvicorn app.main:app --host 0.0.0.0 --port 5000"]
