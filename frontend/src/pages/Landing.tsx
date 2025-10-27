@@ -11,7 +11,8 @@ import {
   EnvelopeIcon,
   DocumentTextIcon,
   CheckCircleIcon,
-  ArrowRightIcon
+  ArrowRightIcon,
+  StarIcon,
 } from '@heroicons/react/24/outline'
 
 export default function Landing() {
@@ -67,51 +68,54 @@ export default function Landing() {
       quote: "JobPilot AI helped me land my dream job in just 2 weeks. The automation is incredible!",
       author: "Sarah Chen",
       role: "Software Engineer at Google",
-      avatar: "SC"
+      avatar: "SC",
+      rating: 5
     },
     {
       quote: "I went from 5 applications per week to 50. The response rate actually improved too!",
       author: "Michael Torres",
       role: "Product Manager at Meta",
-      avatar: "MT"
+      avatar: "MT",
+      rating: 5
     },
     {
       quote: "This is the future of job hunting. I got 3 offers in my first month using JobPilot.",
       author: "Emily Rodriguez",
       role: "Data Scientist at Amazon",
-      avatar: "ER"
+      avatar: "ER",
+      rating: 5
     },
   ]
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-950">
       {/* Header */}
-      <header className="w-full border-b bg-white/80 backdrop-blur-md sticky top-0 z-50">
+      <header className="w-full border-b border-slate-800/50 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <div className="h-9 w-9 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center shadow-lg">
+            <div className="h-9 w-9 bg-gradient-to-br from-orange-600 to-orange-500 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/25">
               <BoltIcon className="w-6 h-6 text-white" strokeWidth={2.5} />
             </div>
-            <span className="font-bold text-xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="font-bold text-xl bg-gradient-to-r from-orange-400 to-orange-500 bg-clip-text text-transparent">
               JobPilot AI
             </span>
           </Link>
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
-            <a href="#features" className="hover:text-gray-900 transition">Features</a>
-            <a href="#how-it-works" className="hover:text-gray-900 transition">How it works</a>
-            <a href="#testimonials" className="hover:text-gray-900 transition">Testimonials</a>
-            <a href="#pricing" className="hover:text-gray-900 transition">Pricing</a>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+            <a href="#features" className="hover:text-slate-100 transition">Features</a>
+            <a href="#how-it-works" className="hover:text-slate-100 transition">How it works</a>
+            <a href="#testimonials" className="hover:text-slate-100 transition">Testimonials</a>
+            <a href="#pricing" className="hover:text-slate-100 transition">Pricing</a>
           </nav>
           <div className="flex items-center gap-3">
             <Link 
               to="/login" 
-              className="hidden sm:inline text-sm font-medium text-gray-700 hover:text-gray-900 transition"
+              className="hidden sm:inline text-sm font-medium text-slate-300 hover:text-white transition"
             >
               Sign in
             </Link>
             <Link 
               to="/register" 
-              className="btn-primary flex items-center gap-2"
+              className="btn-primary flex items-center gap-2 text-sm"
             >
               Get started free
               <ArrowRightIcon className="w-4 h-4" />
@@ -122,7 +126,13 @@ export default function Landing() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-purple-50 to-white -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-orange-950/20 via-slate-950 to-slate-950 -z-10" />
+        {/* Grid pattern */}
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: 'linear-gradient(rgba(249,115,22,0.2) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.2) 1px, transparent 1px)',
+          backgroundSize: '50px 50px'
+        }} />
+        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -130,18 +140,18 @@ export default function Landing() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-medium mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500/10 border border-orange-500/20 text-orange-300 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
                 <SparklesIcon className="w-4 h-4" />
                 AI-Powered Job Search Automation
               </div>
-              <h1 className="text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-6">
+              <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
                 Land your next job{' '}
-                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 bg-clip-text text-transparent glow-text">
                   10x faster
                 </span>{' '}
                 with AI
               </h1>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-xl text-slate-400 mb-8 leading-relaxed">
                 Stop wasting hours on job applications. JobPilot AI finds perfect matches, tailors your resume, and auto-applies to hundreds of jobs—so you can focus on landing interviews, not filling forms.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -156,9 +166,20 @@ export default function Landing() {
                   See how it works
                 </a>
               </div>
-              <p className="text-sm text-gray-500">
-                ✓ No credit card required &nbsp;•&nbsp; ✓ 50 free applications &nbsp;•&nbsp; ✓ Cancel anytime
-              </p>
+              <div className="flex flex-wrap items-center gap-6 text-sm text-slate-400">
+                <div className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-5 h-5 text-green-400" />
+                  No credit card required
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-5 h-5 text-green-400" />
+                  50 free applications
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircleIcon className="w-5 h-5 text-green-400" />
+                  Cancel anytime
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
@@ -174,7 +195,7 @@ export default function Landing() {
       </section>
 
       {/* Stats Section */}
-      <section className="border-y bg-gray-50">
+      <section className="border-y border-slate-800/50 bg-slate-900/30 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, idx) => (
@@ -186,10 +207,10 @@ export default function Landing() {
                 transition={{ delay: idx * 0.1 }}
                 className="text-center"
               >
-                <div className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+                <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-orange-400 to-amber-400 bg-clip-text text-transparent mb-2">
                   {stat.value}
                 </div>
-                <div className="text-sm text-gray-600">{stat.label}</div>
+                <div className="text-sm text-slate-400">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -197,18 +218,18 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-24">
+      <section id="features" className="py-24 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
               Everything you need to accelerate your job search
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-slate-400 max-w-2xl mx-auto">
               Powerful AI-driven features that automate every step of your job application process
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, idx) => (
               <motion.div
                 key={feature.title}
@@ -216,15 +237,15 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="group p-8 bg-white border border-gray-200 rounded-2xl hover:shadow-xl hover:border-indigo-200 transition-all duration-300"
+                className="group card-hover p-8"
               >
-                <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <feature.icon className="w-6 h-6 text-white" />
+                <div className="w-14 h-14 bg-gradient-to-br from-orange-600 to-orange-500 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform shadow-lg shadow-orange-500/25">
+                  <feature.icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                <h3 className="text-xl font-semibold text-white mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-slate-400 leading-relaxed">
                   {feature.description}
                 </p>
               </motion.div>
@@ -234,13 +255,13 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-24 bg-gradient-to-br from-indigo-50 to-purple-50">
+      <section id="how-it-works" className="py-24 bg-gradient-to-b from-slate-950 via-orange-950/20 to-slate-950 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
               Get hired in 3 simple steps
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-slate-400">
               Your personal AI job application assistant
             </p>
           </div>
@@ -259,14 +280,14 @@ export default function Landing() {
                 transition={{ delay: idx * 0.2 }}
                 className="relative"
               >
-                <div className="bg-white p-8 rounded-2xl shadow-lg border border-indigo-100">
-                  <div className="text-6xl font-bold text-indigo-100 mb-4">{item.step}</div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{item.title}</h3>
-                  <p className="text-gray-600">{item.description}</p>
+                <div className="card-hover p-8">
+                  <div className="text-7xl font-bold text-orange-500/10 mb-4">{item.step}</div>
+                  <h3 className="text-2xl font-semibold text-white mb-3">{item.title}</h3>
+                  <p className="text-slate-400 leading-relaxed">{item.description}</p>
                 </div>
                 {idx < 2 && (
-                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
-                    <ArrowRightIcon className="w-8 h-8 text-indigo-300" />
+                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10">
+                    <ArrowRightIcon className="w-8 h-8 text-orange-500/30" />
                   </div>
                 )}
               </motion.div>
@@ -279,10 +300,10 @@ export default function Landing() {
       <section id="testimonials" className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
               Loved by job seekers worldwide
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-slate-400">
               See what our users are saying about JobPilot AI
             </p>
           </div>
@@ -295,23 +316,21 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100"
+                className="card-hover p-8"
               >
                 <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <StarIcon key={i} className="w-5 h-5 text-orange-400 fill-orange-400" />
                   ))}
                 </div>
-                <p className="text-gray-700 mb-6 italic">"{testimonial.quote}"</p>
+                <p className="text-slate-300 mb-6 italic leading-relaxed">"{testimonial.quote}"</p>
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                  <div className="w-12 h-12 bg-gradient-to-br from-orange-600 to-orange-500 rounded-full flex items-center justify-center text-white font-semibold shadow-lg">
                     {testimonial.avatar}
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900">{testimonial.author}</div>
-                    <div className="text-sm text-gray-600">{testimonial.role}</div>
+                    <div className="font-semibold text-white">{testimonial.author}</div>
+                    <div className="text-sm text-slate-400">{testimonial.role}</div>
                   </div>
                 </div>
               </motion.div>
@@ -321,53 +340,68 @@ export default function Landing() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-indigo-600 to-purple-700">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-24 bg-gradient-to-br from-orange-600 via-orange-500 to-amber-600 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+          backgroundSize: '50px 50px'
+        }} />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
+            <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6">
               Ready to 10x your job search?
             </h2>
-            <p className="text-xl text-indigo-100 mb-8 max-w-2xl mx-auto">
+            <p className="text-xl text-orange-50 mb-10 max-w-2xl mx-auto leading-relaxed">
               Join thousands of job seekers who are landing their dream jobs faster with AI-powered automation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 
                 to="/register" 
-                className="bg-white text-indigo-600 hover:bg-gray-50 font-semibold px-8 py-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                className="bg-white text-orange-600 hover:bg-slate-50 font-bold px-10 py-5 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-2xl hover:scale-105"
               >
                 Start free trial
                 <ArrowRightIcon className="w-5 h-5" />
               </Link>
               <a 
                 href="#pricing" 
-                className="border-2 border-white text-white hover:bg-white/10 font-semibold px-8 py-4 rounded-lg transition-colors duration-200"
+                className="border-2 border-white text-white hover:bg-white/10 font-bold px-10 py-5 rounded-xl transition-all duration-300 backdrop-blur-sm"
               >
                 View pricing
               </a>
             </div>
-            <p className="text-indigo-200 mt-6 text-sm">
-              ✓ 50 free applications &nbsp;•&nbsp; ✓ No credit card required &nbsp;•&nbsp; ✓ Cancel anytime
-            </p>
+            <div className="flex flex-wrap justify-center items-center gap-6 text-white/90 mt-8 text-sm">
+              <div className="flex items-center gap-2">
+                <CheckCircleIcon className="w-5 h-5" />
+                50 free applications
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircleIcon className="w-5 h-5" />
+                No credit card required
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircleIcon className="w-5 h-5" />
+                Cancel anytime
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-12">
+      <footer className="bg-slate-950 border-t border-slate-800/50 text-slate-400 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="h-8 w-8 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                <div className="h-8 w-8 bg-gradient-to-br from-orange-600 to-orange-500 rounded-lg flex items-center justify-center shadow-lg">
                   <BoltIcon className="w-5 h-5 text-white" strokeWidth={2.5} />
                 </div>
                 <span className="font-bold text-white">JobPilot AI</span>
               </div>
-              <p className="text-sm">
+              <p className="text-sm leading-relaxed">
                 AI-powered job application automation platform helping you land your dream job faster.
               </p>
             </div>
@@ -395,7 +429,7 @@ export default function Landing() {
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-800 pt-8 text-sm text-center">
+          <div className="border-t border-slate-800 pt-8 text-sm text-center">
             <p>© 2025 JobPilot AI. All rights reserved.</p>
           </div>
         </div>

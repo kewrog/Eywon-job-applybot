@@ -5,19 +5,33 @@ import * as THREE from 'three'
 
 function WebGLFallback() {
   return (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="relative w-80 h-80">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-indigo-500 to-purple-600 rounded-full opacity-90 blur-2xl animate-spin-slow" />
-        <div className="absolute inset-8 bg-gradient-to-tr from-indigo-400 via-blue-500 to-purple-500 rounded-full opacity-80 blur-xl" style={{ animation: 'spin 20s linear infinite reverse' }} />
-        <div className="absolute inset-16 bg-gradient-to-bl from-blue-300 via-indigo-400 to-purple-400 rounded-full opacity-70 blur-lg animate-spin-slower" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-32 h-32 bg-white rounded-full shadow-2xl flex items-center justify-center">
-            <svg className="w-20 h-20 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-3xl overflow-hidden relative border border-slate-800/50">
+      {/* Animated glowing orb - Orange theme */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="relative">
+          {/* Outer glow layers - Orange */}
+          <div className="absolute inset-0 w-64 h-64 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 via-amber-500/30 to-orange-600/20 rounded-full blur-3xl animate-pulse" />
+          </div>
+          <div className="absolute inset-0 w-48 h-48 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-400/30 via-amber-400/40 to-orange-500/30 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+          </div>
+          {/* Core bright orb - Orange */}
+          <div className="absolute inset-0 w-32 h-32 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-300 via-amber-200 to-orange-400 rounded-full blur-xl" />
+          </div>
+          {/* Brightest center */}
+          <div className="absolute inset-0 w-16 h-16 -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
+            <div className="absolute inset-0 bg-white rounded-full blur-lg" />
           </div>
         </div>
       </div>
+      
+      {/* Subtle grid pattern */}
+      <div className="absolute inset-0 opacity-5" style={{
+        backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+        backgroundSize: '50px 50px'
+      }} />
     </div>
   )
 }
@@ -41,12 +55,14 @@ function AnimatedSphere() {
     <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
       <Sphere ref={meshRef} args={[1, segments, segments]} scale={2.5}>
         <MeshDistortMaterial
-          color="#4F46E5"
+          color="#f97316"
           attach="material"
           distort={0.3}
           speed={isMobile ? 1 : 1.5}
           roughness={0.2}
           metalness={0.8}
+          emissive="#ea580c"
+          emissiveIntensity={0.5}
         />
       </Sphere>
     </Float>
@@ -83,7 +99,7 @@ export default function Hero3D() {
   }
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-3xl overflow-hidden border border-slate-800/50">
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
         gl={{

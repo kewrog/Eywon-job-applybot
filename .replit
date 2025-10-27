@@ -55,7 +55,7 @@ externalPort = 8000
 exposeLocalhost = true
 
 [[ports]]
-localPort = 32925
+localPort = 46339
 externalPort = 3000
 
 [deployment]
