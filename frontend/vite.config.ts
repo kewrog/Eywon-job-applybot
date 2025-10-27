@@ -9,9 +9,14 @@ export default defineConfig({
     port: 5000,
     strictPort: true,
     hmr: {
+      protocol: 'ws',
+      host: 'localhost',
+      port: 5000,
       clientPort: 5000,
     },
-    allowedHosts: ['.replit.dev', '.repl.co'],
+    watch: {
+      usePolling: true,
+    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8000',
