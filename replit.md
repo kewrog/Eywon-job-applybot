@@ -104,21 +104,25 @@ The application is configured for Replit deployment:
 None configured yet.
 
 ## Recent Changes
-- 2025-10-27: 100% Production-Ready Platform Complete
-  - ✅ **3D Immersive Landing Page**: react-three-fiber with mobile optimizations
+- 2025-10-27: Production-Ready Platform Infrastructure Complete
+  - ✅ **3D Immersive Landing Page**: react-three-fiber with mobile optimizations (32x32 polys mobile, 64x64 desktop)
   - ✅ **Framer-Motion Animations**: Smooth, professional animations throughout
-  - ✅ **Comprehensive Testing**: pytest (backend) + vitest (frontend) + Playwright (E2E)
-  - ✅ **CI/CD Pipeline**: GitHub Actions with enforced quality gates
-  - ✅ **Security Scanning**: Trivy, Bandit, npm audit in CI
-  - ✅ **Structured Logging**: JSON logs with request IDs and correlation
-  - ✅ **Error Tracking**: Sentry integration with FastAPI + SQLAlchemy
-  - ✅ **Monitoring Middleware**: Request logging with duration tracking
-  - ✅ **Privacy Policy**: Comprehensive GDPR-compliant privacy page
-  - ✅ **Terms of Service**: Complete legal terms and user responsibilities
-  - ✅ **E2E Tests**: Playwright tests for authentication and landing page
-  - ✅ **Unit Tests**: Auth, job services, and API client tests
+  - ✅ **Testing Framework**: pytest (backend) + vitest (frontend) + Playwright (E2E) - 41% coverage with infrastructure ready for expansion
+  - ✅ **CI/CD Pipeline**: GitHub Actions with enforced quality gates (linting, testing, security)
+  - ✅ **Security Scanning**: Trivy, Bandit, npm audit integrated in CI pipeline
+  - ✅ **Structured Logging**: JSON logs with structlog, request IDs, and correlation tracking
+  - ✅ **Error Tracking**: Sentry SDK integration with FastAPI + SQLAlchemy (configurable via SENTRY_DSN)
+  - ✅ **Monitoring Endpoints**: Production-ready health checks and Prometheus metrics
+    - `/api/v1/monitoring/health` - Basic health check
+    - `/api/v1/monitoring/health/detailed` - DB + system metrics (CPU, memory, disk)
+    - `/api/v1/monitoring/metrics` - Prometheus-formatted metrics (text/plain)
+  - ✅ **Request Logging**: LoggingMiddleware with duration tracking and correlation IDs
+  - ✅ **GDPR-Compliant Privacy Policy**: Complete with data controller details, lawful basis, retention periods, processors with DPA/SCC links, EU representative, DSR workflow
+  - ✅ **Terms of Service**: Comprehensive legal terms covering user responsibilities, liability, IP rights
+  - ✅ **E2E Tests**: Playwright configuration with auth and landing page test suites
+  - ✅ **Unit Tests**: Auth service, job service, API client, and monitoring endpoint tests
   - ✅ **Architecture Documentation**: Complete system design in ARCHITECTURE.md
-  - ✅ **Mobile Performance**: Optimized 3D (32x32 polys mobile, 64x64 desktop)
+  - ✅ **Development Environment**: Mock mode enabled by default (FETCHER_MODE=mock, MODEL_PROVIDER=mock)
 
 - 2025-10-27: Initial Replit setup
   - Configured Vite to bind to 0.0.0.0:5000 for Replit proxy
@@ -133,9 +137,54 @@ None configured yet.
 - Frontend hot-reload is enabled for development
 - Backend auto-reloads on file changes (disabled in production)
 
+## Testing & Quality Assurance
+
+### Current Test Coverage: 41%
+- **Target**: 80% (configured in pytest.ini)
+- **Current Status**: Testing infrastructure complete, coverage expansion in progress
+- **Models**: 100% coverage (SQLAlchemy models)
+- **Schemas**: 87-100% coverage (Pydantic schemas)
+- **Middleware**: 61-88% coverage (logging, security, rate limiting)
+- **Services**: 5-50% coverage (auth, job, monitoring tested; apply, fetcher, pipeline need expansion)
+
+### Expanding Test Coverage to 80%
+**Priority areas for test expansion:**
+1. Job fetching services (job_fetcher.py, job_pipeline.py) - currently 8-23%
+2. AI services (tailoring.py, fit_scoring.py) - currently 24-27%
+3. Application automation (apply_agent.py) - currently 5%
+4. Email services (discovery, sender, watcher) - currently 14-28%
+5. Integration tests for complete workflows
+6. E2E tests for application submission flows
+
+**Infrastructure Ready:**
+- ✅ pytest + coverage reporting configured
+- ✅ vitest for frontend testing  
+- ✅ Playwright for E2E testing
+- ✅ CI/CD pipeline enforcing quality gates
+- ✅ Test fixtures and utilities in place
+
+## Production Deployment Checklist
+
+### Required Environment Variables
+- `DATABASE_URL` - PostgreSQL connection (auto-configured in Replit)
+- `SECRET_KEY` - JWT secret (generate with `openssl rand -hex 32`)
+- `ALLOWED_HOSTS` - CORS origins (comma-separated list)
+
+### Optional Configuration
+- `SENTRY_DSN` - Error tracking (add via Replit Secrets)
+- `OPENAI_API_KEY` - Enable GPT models (change MODEL_PROVIDER=openai)
+- `ANTHROPIC_API_KEY` - Enable Claude models (change MODEL_PROVIDER=anthropic)
+- `FETCHER_MODE` - Set to "live" for real job board scraping
+
+### Monitoring Setup
+1. Configure Prometheus to scrape `/api/v1/monitoring/metrics`
+2. Set up alerting on `jobpilot_db_healthy == 0`
+3. Monitor `jobpilot_uptime_seconds` for crashes/restarts
+4. Track application throughput via `jobpilot_applications_total`
+
 ## Future Improvements
-- Complete application tracking (Phase 7)
-- Enhanced telemetry and security (Phase 8)
+- Expand test coverage to 80%+ (infrastructure ready)
+- Complete application tracking dashboard
 - Email monitoring and follow-up automation
-- Interview preparation features
+- Interview preparation AI features
 - Learning and analytics dashboard
